@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}メモ一覧 - メモ帳アプリ{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('index') }}" class="back-link">
+  ← ホームに戻る
+</a>
+
+<header class="header">
+  <h1>📋 メモ一覧</h1>
+  <p>保存されているすべてのメモ</p>
+</header>
+
+<div class="section-title">
+  <h2>{{ memos|length }} 件のメモ</h2>
+  <a href="{{ url_for('add_product') }}" class="btn btn-primary">
+    ✨ 新規作成
+  </a>
+</div>
+
+{% if memos %}
+<div class="memo-list">
+  {% for memo in memos %}
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">{{ memo.title }}</h3>
+      {% if memo.created_at %}
+      <span class="card-date">{{ memo.created_at }}</span>
+      {% endif %}
+    </div>
+    <div class="card-content">{{ memo.content }}</div>
+    <div class="card-actions">
+      <a href="{{ url_for('edit_product', id=memo.id) }}" class="btn btn-secondary">
+        ✏️ 編集
+      </a>
+      <a href="{{ url_for('delete_product', id=memo.id) }}" class="btn btn-danger"
+        onclick="return confirm('このメモを削除しますか？');">
+        🗑️ 削除
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-icon">📭</div>
+  <h3 class="empty-title">メモがありません</h3>
+  <p class="empty-text">最初のメモを作成してみましょう！</p>
+  <a href="{{ url_for('add_product') }}" class="btn btn-primary btn-lg">
+    ✨ メモを作成
+  </a>
+</div>
+{% endif %}
+{% endblock %}

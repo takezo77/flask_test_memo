@@ -1,0 +1,42 @@
+{#
+メモ作成/編集フォーム（共通）
+【学習ポイント: 同じテンプレートを作成と編集で再利用】
+#}
+{% extends "base.html" %}
+
+{% block title %}
+{# memoがあれば編集、なければ新規作成 #}
+{% if memo %}メモ編集{% else %}新規作成{% endif %}
+{% endblock %}
+
+{% block content %}
+<h2>
+    {% if memo %}メモ編集{% else %}新規メモ作成{% endif %}
+</h2>
+
+{# 【学習ポイント: エラーメッセージの表示】 #}
+{% if error %}
+<p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    <p>
+        <label>タイトル:</label><br>
+        {# 【学習ポイント: 編集時は既存値をvalue属性で表示】 #}
+        <input type="text" name="title" value="{{ memo.title if memo else '' }}" required>
+    </p>
+
+    <p>
+        <label>内容:</label><br>
+        <textarea name="content" rows="5" cols="40">{{ memo.content if memo else '' }}</textarea>
+    </p>
+
+    <p>
+        <button type="submit">
+            {% if memo %}更新{% else %}作成{% endif %}
+        </button>
+    </p>
+</form>
+
+<a href="{{ url_for('memo_list') }}">← キャンセル</a>
+{% endblock %}

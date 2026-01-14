@@ -1,0 +1,35 @@
+{#
+メモ一覧ページ
+【学習ポイント: for ループと条件分岐】
+#}
+{% extends "base.html" %}
+
+{% block title %}メモ一覧{% endblock %}
+
+{% block content %}
+<h2>メモ一覧</h2>
+
+<p><a href="{{ url_for('memo_new') }}">+ 新規作成</a></p>
+
+{# 【学習ポイント: 条件分岐】 #}
+{% if memos %}
+<p>{{ memos|length }}件のメモがあります</p>
+
+{# 【学習ポイント: forループ】 #}
+{% for memo in memos %}
+<div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+    <h3>{{ memo.title }}</h3>
+    <p>{{ memo.content }}</p>
+    <small>作成日: {{ memo.created_at }}</small>
+    <br>
+    <a href="{{ url_for('memo_edit', id=memo.id) }}">編集</a> |
+    <form method="POST" action="{{ url_for('memo_delete', id=memo.id) }}" style="display: inline;">
+        <button type="submit" onclick="return confirm('削除しますか？');">削除</button>
+    </form>
+</div>
+{% endfor %}
+
+{% else %}
+<p>メモがありません。最初のメモを作成しましょう！</p>
+{% endif %}
+{% endblock %}

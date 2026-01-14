@@ -1,0 +1,29 @@
+{#
+ログインページ（base.htmlを継承しない独立ページ）
+#}
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ログイン</title>
+</head>
+
+<body>
+  <h1>ログイン</h1>
+
+  {# 【学習ポイント: 条件分岐】 #}
+  {% if error %}
+  <p style="color: red;">{{ error }}</p>
+  {% endif %}
+
+  <form method="POST">
+    <label>パスワード:</label>
+    <input type="password" name="password" required>
+    <button type="submit">ログイン</button>
+  </form>
+
+  <p><small>ヒント: パスワードは "secret" です</small></p>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+{#
+トップページ - base.htmlを継承
+【学習ポイント: extends でベーステンプレートを継承】
+#}
+{% extends "base.html" %}
+
+{% block title %}ホーム{% endblock %}
+
+{% block content %}
+<h2>ようこそ！</h2>
+
+<p>このアプリでできること:</p>
+<ul>
+    <li>メモの作成（Create）</li>
+    <li>メモの一覧表示（Read）</li>
+    <li>メモの編集（Update）</li>
+    <li>メモの削除（Delete）</li>
+</ul>
+
+<p>
+    <a href="{{ url_for('memo_list') }}">→ メモ一覧を見る</a>
+</p>
+{% endblock %}

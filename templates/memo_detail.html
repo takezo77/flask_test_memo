@@ -1,0 +1,27 @@
+{#
+メモ詳細ページ
+【学習ポイント: 変数の表示と url_for の引数】
+#}
+{% extends "base.html" %}
+
+{% block title %}{{ memo.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ memo.title }}</h2>
+
+<p>{{ memo.content }}</p>
+
+<p><small>作成日: {{ memo.created_at }}</small></p>
+
+<hr>
+
+<a href="{{ url_for('memo_edit', id=memo.id) }}">編集</a>
+
+{# 【学習ポイント: 削除はPOSTで行う】 #}
+<form method="POST" action="{{ url_for('memo_delete', id=memo.id) }}" style="display: inline;">
+    <button type="submit" onclick="return confirm('削除しますか？');">削除</button>
+</form>
+
+<br><br>
+<a href="{{ url_for('memo_list') }}">← 一覧に戻る</a>
+{% endblock %}
